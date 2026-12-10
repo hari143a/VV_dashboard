@@ -38,9 +38,9 @@
           <div class="nav-subsection-content" id="productsNavItems">
             <div class="nav-subsection-inner">
               <button type="button" class="nav-item" data-view="products2025"><span
-                  class="nav-icon">▦</span><span>2025 Products</span></button>
+                  class="nav-icon">▦</span><span>2025</span></button>
               <button type="button" class="nav-item" data-view="products2026"><span
-                  class="nav-icon">▦</span><span>2026 Products</span></button>
+                  class="nav-icon">▦</span><span>2026</span></button>
             </div>
           </div>
         </div>
@@ -131,11 +131,12 @@
               <span class="overview-navigation-hint">Click to view details ↓</span>
             </div>
             <div class="panel">
-              <div class="panel-header">
+              <div class="panel-header overall-status-header">
                 <div>
                   <h3>Overall Test Status</h3>
                   <p>Combined status across all validation areas.</p>
                 </div>
+                <div id="overallYearSummary" class="overall-year-summary"></div>
               </div>
               <div class="chart-wrap"><canvas id="portfolioStatusChart"></canvas></div>
             </div>
@@ -151,11 +152,12 @@
               <span class="overview-navigation-hint">Click to view details ↓</span>
             </div>
             <div class="panel">
-              <div class="panel-header">
+              <div class="panel-header overall-status-header">
                 <div>
-                <h3>Product Engineering Status</h3>
+                  <h3>Product Engineering Status</h3>
                   <p id="peSubtitle">Loading projects...</p>
                 </div>
+                <div id="peYearSummary" class="overall-year-summary"></div>
               </div>
               <div class="chart-wrap" style="position: relative;">
                 <div id="peLoadingIndicator" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#6b7280; font-size:14px;">Loading Excel data...</div>
@@ -230,7 +232,7 @@
                           <span class="section-accordion-chevron" aria-hidden="true">›</span>
                           <span class="area-icon products">▤</span>
                           <span class="section-accordion-copy">
-                            <h3>2025 Products</h3>
+                            <h3>2025</h3>
                             <p>2025 product validation activities.</p>
                           </span>
                         </button>
@@ -249,7 +251,7 @@
                           <span class="section-accordion-chevron" aria-hidden="true">›</span>
                           <span class="area-icon products">▤</span>
                           <span class="section-accordion-copy">
-                            <h3>2026 Products</h3>
+                            <h3>2026</h3>
                             <p>2026 product validation activities.</p>
                           </span>
                         </button>
@@ -438,11 +440,11 @@
           </div>
           <button type="button" class="back-link" id="productPortfolioBackToOverview">Back to Overview →</button>
         </div>
-        <div class="area-section portfolio-summary-section">
-          <div class="panel portfolio-summary-card">
-            <div class="area-title">
+        <div class="area-section validation-group-section">
+          <div class="panel validation-group-card">
+            <div class="area-title validation-group-title">
               <button type="button" class="section-accordion-toggle" id="peProjectSectionToggle"
-                aria-expanded="false" aria-controls="peProjectExpandableList">
+                data-accordion-scope="product-portfolio-groups" aria-expanded="false" aria-controls="peProjectYearContent">
                 <span class="section-accordion-chevron" aria-hidden="true">›</span>
                 <span class="area-icon nit">⚙</span>
                 <span class="section-accordion-copy">
@@ -452,14 +454,38 @@
               </button>
               <div id="peProjectStatusSummary" class="portfolio-status-summary"></div>
             </div>
-            <div class="section-accordion-content"><div class="section-accordion-inner"><div id="peProjectExpandableList"></div></div></div>
+            <div class="section-accordion-content" id="peProjectYearContent">
+              <div class="validation-group-inner">
+                <div class="validation-child-sections">
+                  <div class="area-section portfolio-summary-section">
+                    <div class="panel portfolio-summary-card">
+                      <div class="area-title">
+                        <button type="button" class="section-accordion-toggle" id="peProject2026YearToggle"
+                          data-accordion-scope="product-portfolio-pe-years" aria-expanded="false" aria-controls="peProject2026YearContent">
+                          <span class="section-accordion-chevron" aria-hidden="true">›</span>
+                          <span class="area-icon nit">⚙</span>
+                          <span class="section-accordion-copy">
+                            <h3>2026</h3>
+                            <p>2026 Part Qualification projects.</p>
+                          </span>
+                        </button>
+                        <div id="peProject2026StatusSummary" class="portfolio-status-summary"></div>
+                      </div>
+                      <div class="section-accordion-content" id="peProject2026YearContent">
+                        <div class="section-accordion-inner validation-child-table"><div id="peProjectExpandableList"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="area-section portfolio-summary-section">
-          <div class="panel portfolio-summary-card">
-            <div class="area-title">
+        <div class="area-section validation-group-section">
+          <div class="panel validation-group-card">
+            <div class="area-title validation-group-title">
               <button type="button" class="section-accordion-toggle" id="factoryHandoverPortfolioToggle"
-                aria-expanded="false" aria-controls="factoryHandoverPortfolioTable">
+                data-accordion-scope="product-portfolio-groups" aria-expanded="false" aria-controls="factoryHandoverYearContent">
                 <span class="section-accordion-chevron" aria-hidden="true">›</span>
                 <span class="area-icon nit">⚙</span>
                 <span class="section-accordion-copy">
@@ -469,7 +495,31 @@
               </button>
               <div id="factoryHandoverPortfolioStatusSummary" class="portfolio-status-summary"></div>
             </div>
-            <div class="section-accordion-content"><div class="section-accordion-inner"><div id="factoryHandoverPortfolioTable"></div></div></div>
+            <div class="section-accordion-content" id="factoryHandoverYearContent">
+              <div class="validation-group-inner">
+                <div class="validation-child-sections">
+                  <div class="area-section portfolio-summary-section">
+                    <div class="panel portfolio-summary-card">
+                      <div class="area-title">
+                        <button type="button" class="section-accordion-toggle" id="factoryHandover2026YearToggle"
+                          data-accordion-scope="product-portfolio-fh-years" aria-expanded="false" aria-controls="factoryHandover2026YearContent">
+                          <span class="section-accordion-chevron" aria-hidden="true">›</span>
+                          <span class="area-icon nit">⚙</span>
+                          <span class="section-accordion-copy">
+                            <h3>2026</h3>
+                            <p>2026 Factory Handover projects.</p>
+                          </span>
+                        </button>
+                        <div id="factoryHandover2026StatusSummary" class="portfolio-status-summary"></div>
+                      </div>
+                      <div class="section-accordion-content" id="factoryHandover2026YearContent">
+                        <div class="section-accordion-inner validation-child-table"><div id="factoryHandoverPortfolioTable"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -572,7 +622,7 @@
           <div class="panel pending-reasons-module" id="pendingReasonsPanel">
             <div class="panel-header">
               <div>
-                <h3>Pending Reasons</h3>
+                <h3>Reasons for Pending</h3>
                 <p>Pending or blocked test case reasons.</p>
               </div><span class="result-count" id="pendingCount"></span>
             </div>

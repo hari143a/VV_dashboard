@@ -1,28 +1,28 @@
 const areaData = {
   sourcing: [
     {
-      year: 2026, name: "Mono Solar Panel - Sirius", status: "In Validation", description: "Sourcing validation for Mono Solar Panel - Sirius.", tests: 20, executed: 10, pass: 0, fail: 0, blocked: 0, progress: 50, cases: []
+      year: 2026, name: "Mono Solar Panel - Sirius", status: "In Validation", description: "To test and evaluate the performance of a monocrystalline solar panel by monitoring key electrical parameters such as voltage, current, power output, and energy generation under varying environmental conditions, and to display the collected data in a real-time dashboard for performance analysis and efficiency monitoring.", tests: 20, executed: 10, pass: 0, fail: 0, blocked: 0, progress: 50, cases: []
     },
     {
-      year: 2026, name: "Mono Solar Panel - Ananya", status: "In Validation", description: "Sourcing validation for Mono Solar Panel - Ananya.", tests: 18, executed: 9, pass: 0, fail: 0, blocked: 0, progress: 50, cases: []
+      year: 2026, name: "Mono Solar Panel - Ananya", status: "In Validation", description: "To test and evaluate the performance of a monocrystalline solar panel by monitoring key electrical parameters such as voltage, current, power output, and energy generation under varying environmental conditions, and to display the collected data in a real-time dashboard for performance analysis and efficiency monitoring.", tests: 18, executed: 9, pass: 0, fail: 0, blocked: 0, progress: 50, cases: []
     }
   ],
   fieldIssues: [
     {
-      year: 2026, name: "Aero Wing Disk", status: "Open", description: "Field issue validation covering corrective action effectiveness and repeatability.", tests: 112, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 0, cases: [
+      year: 2026, name: "Aero Wing Disk", status: "Open", description: "To validate the dispenser aero wing disk for proper fitment, dimensional accuracy, mechanical stability, and functional performance. To evaluate the feed dispersion area, distribution uniformity, and effective spreading range under different operating conditions, ensuring consistent feed coverage, optimal dispersion, and compliance with design and performance requirements.", tests: 112, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 0, cases: [
         ["AWD-001", "Inspection", "Visual condition verification", "NOT EXECUTED", "High"], ["AWD-002", "Functional", "Disk operation after corrective action", "NOT EXECUTED", "High"], ["AWD-003", "Reliability", "Repeated operation verification", "NOT EXECUTED", "Medium"]]
     }
   ],
   quality: [
     {
-      year: 2026, name: "Motor Lug - Disp Motor", status: "Validation Complete", description: "Quality verification of Motor Lug - Disp Motor.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+      year: 2026, name: "Lug Validation - Dispenser Motor", status: "Validation Complete", description: "To validate the dispenser motor lugs for proper fitment, electrical connectivity, mechanical strength, and reliable performance under operating conditions, ensuring secure connections, consistent motor operation, and compliance with specified quality and safety requirements.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
     },
     {
-      year: 2026, name: "Conduit Cable", status: "Validation Complete", description: "Quality verification of PM250 conduit cable assembly and installation condition.", tests: 180, executed: 180, pass: 176, fail: 4, blocked: 0, progress: 100, cases: [
+      year: 2026, name: "Conduit Cable", status: "Validation Complete", description: "To validate the modified conduit cable routing and connections by checking proper fitment, cable protection, insulation integrity, flexibility, and electrical continuity, ensuring reliable operation, safety, and compliance with design and quality requirements.", tests: 180, executed: 180, pass: 176, fail: 4, blocked: 0, progress: 100, cases: [
         ["QC-001", "Inspection", "Cable routing inspection", "PASS", "High"], ["QC-002", "Mechanical", "Bend and strain verification", "PASS", "Medium"], ["QC-003", "Electrical", "Continuity verification", "PASS", "High"], ["QC-004", "Environmental", "Protection / sealing verification", "FAIL", "High"]]
     },
     {
-      year: 2026, name: "Ferrite Bead - Doser Cable", status: "Validation Complete", description: "Quality verification of Ferrite Bead - Doser Cable.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+      year: 2026, name: "Ferrite Bead - Doser Cable", status: "Validation Complete", description: "To validate the ferrite bead for proper fitment, electrical performance, and reliability under operating conditions, ensuring effective noise suppression and compliance with specified quality and safety requirements.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
     }
   ],
   rnd: [
@@ -150,8 +150,23 @@ function isCountedAsExecuted(status) {
   return value !== "" && !["NOT EXECUTED", "NOT RUN", "BLOCKED", "PENDING"].includes(value);
 }
 
+function isExplicitPendingStatus(status) {
+  return String(status || "").trim().toUpperCase() === "PENDING";
+}
+
+function applyWorkbookCaseMetrics(product, cases) {
+  product.cases = cases;
+  product.tests = cases.length;
+  product.executed = cases.filter(testCase => isCountedAsExecuted(testCaseFields(testCase).status)).length;
+  product.pass = cases.filter(testCase => ["PASS", "PASSED"].includes(testCaseFields(testCase).status.toUpperCase())).length;
+  product.fail = cases.filter(testCase => ["FAIL", "FAILED"].includes(testCaseFields(testCase).status.toUpperCase())).length;
+  product.pending = cases.filter(testCase => isExplicitPendingStatus(testCaseFields(testCase).status)).length;
+  product.blocked = cases.filter(testCase => testCaseFields(testCase).status.toUpperCase() === "BLOCKED").length;
+}
+
 function sheetCategoryName(sheetName) {
   const cleaned = sheetName
+    .trim()
     .replace(/_?\s*test_?\s*cases?$/i, "")
     .replace(/_?\s*cases?$/i, "")
     .replace(/_test$/i, "")
@@ -173,20 +188,22 @@ function resolveIndexedTestSheets(workbook) {
   const indexSheetName = workbook.SheetNames.find(name => name.trim().toLowerCase() === "index");
   if (!indexSheetName) return [];
   const rows = XLSX.utils.sheet_to_json(workbook.Sheets[indexSheetName], { header: 1, defval: "", blankrows: false });
-  const moduleAliases = {
-    basic_functional_test: "Basic Functionality",
-    mechnical_test_cases: "Mechanical",
-    mechanical_test_cases: "Mechanical",
-    hardware_test_cases: "Hardware",
-    firmware_test_cases: "Firmware _cases",
-    chargecontroller_test_cases: "charge controller",
-    cloud_communication_test_cases: "Cloud Communication",
-    reliability_test_cases: "Reliability",
-    rtm_test_cases: "RTM",
-    safety_test_cases: "Safety_Test Cases",
-    environmental_test_cases: "Environmental",
-    mttr_test_cases: "MTTR",
-    mtbf_test_cases: "MTBF"
+  const moduleCandidates = {
+    basic_functional_test: ["Basic_Functional_cases", "Basic Functionality", "Basic_Functional_test"],
+    ecudor_schedule_test_cases: ["Ecudor_Schedule_Test_cases"],
+    mechnical_test_cases: ["Mechanical_Test_cases", "Mechnical_Test_cases", "Mechanical"],
+    mechanical_test_cases: ["Mechanical_Test_cases", "Mechnical_Test_cases", "Mechanical"],
+    hardware_test_cases: ["Hardware_Test_Cases", "Hardware"],
+    firmware_test_cases: ["Firmware_Testcases", "Firmware _cases", "Firmware_Test_cases"],
+    chargecontroller_test_cases: ["Charge Controller", "charge controller_cases ", "charge controller"],
+    charge_controller_cases: ["Charge Controller", "charge controller_cases ", "charge controller"],
+    cloud_communication_test_cases: ["Cloud_Communication_Test_Cases", "Cloud Communication"],
+    reliability_test_cases: ["Reliability_Test_Cases", "Reliability"],
+    rtm_test_cases: ["RTM"],
+    safety_test_cases: ["Safety_Test_Cases", "Safety_Test Cases"],
+    environmental_test_cases: ["Environmental_Test_Cases", "Environmental"],
+    mttr_test_cases: ["MTTR"],
+    mtbf_test_cases: ["MTBF"]
   };
   const sheetByLower = new Map(workbook.SheetNames.map(name => [name.trim().toLowerCase(), name]));
   const normalize = value => String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
@@ -194,9 +211,9 @@ function resolveIndexedTestSheets(workbook) {
   for (const row of rows.slice(1)) {
     const rawModule = String(row[0] ?? "").trim();
     const key = normalize(rawModule);
-    if (!key || key === "total" || key === "percentage") continue;
-    const mapped = moduleAliases[key];
-    const match = (mapped && sheetByLower.get(mapped.toLowerCase()))
+    if (!key || key === "module" || key === "total" || key === "percentage") continue;
+    const candidates = moduleCandidates[key] || [];
+    const match = candidates.map(name => sheetByLower.get(name.trim().toLowerCase())).find(Boolean)
       || sheetByLower.get(rawModule.toLowerCase())
       || workbook.SheetNames.find(name => normalize(name) === key)
       || workbook.SheetNames.find(name => normalize(name).startsWith(key.replace(/_test(_cases?)?$/, "")));
@@ -240,17 +257,24 @@ function parseTestCaseWorkbook(workbook, excludedSheets = [], requiredSheetSuffi
     if (tcIdColumn < 0) throw new Error(`The "${sheetName}" sheet is missing a test case ID header.`);
     const categoryColumn = column("Category");
     const sheetCategory = sheetCategoryName(sheetName);
-    rows.slice(headerRowIndex + 1).forEach(row => {
-      const id = String(row[tcIdColumn] ?? "").trim();
-      if (!id) return;
-      const normalizedId = id.toUpperCase();
-      if (options.deduplicateCaseIds && seenCaseIds.has(normalizedId)) return;
-      seenCaseIds.add(normalizedId);
-
+    rows.slice(headerRowIndex + 1).forEach((row, rowIndex) => {
       const value = (...names) => {
         const index = column(...names);
         return index < 0 ? "" : String(row[index] ?? "").trim();
       };
+      let id = String(row[tcIdColumn] ?? "").trim();
+      if (!id) {
+        if (!options.allowMissingCaseId) return;
+        const scenario = value("Test Scenario");
+        const slno = value("SLNO", "SL.NO", "S.No");
+        if (!scenario && !slno) return;
+        const prefix = sheetCategory.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 4) || "TC";
+        id = `${prefix}-${String(slno || rowIndex + 1).padStart(2, "0")}`;
+      }
+      const normalizedId = id.toUpperCase();
+      if (options.deduplicateCaseIds && seenCaseIds.has(normalizedId)) return;
+      seenCaseIds.add(normalizedId);
+
       const category = options.useRowCategory && categoryColumn >= 0 ? value("Category") || sheetCategory : sheetCategory;
       const status = value("Status").toUpperCase() || "NOT EXECUTED";
       const entry = [
@@ -264,7 +288,7 @@ function parseTestCaseWorkbook(workbook, excludedSheets = [], requiredSheetSuffi
         ...row.map(cell => String(cell ?? "").trim())
       ];
       const explicitPendingReason = value("Pending Reason", "Pending Reasons", "Blocked Reason");
-      const pendingComments = !isCountedAsExecuted(status) ? value("Comments") : "";
+      const pendingComments = !isCountedAsExecuted(status) ? value("Reason", "Reasons", "Comments") : "";
       entry.pendingReason = explicitPendingReason || pendingComments;
       cases.push(entry);
     });
@@ -282,25 +306,24 @@ async function loadNurseryFeederWorkbook() {
     try {
       if (typeof XLSX === "undefined") throw new Error("The Excel workbook reader is unavailable.");
 
-      const response = await fetch("excel files/Verifications & validations/Products/Nursery_Feeder_Test_Cases.xlsx");
+      const response = await fetch("excel files/Verifications & validations/Products/Nursery_Feeder_Test_Cases_updated.xlsx");
       if (!response.ok) throw new Error(`Workbook request failed with HTTP ${response.status}.`);
 
       const workbook = XLSX.read(await response.arrayBuffer(), { type: "array" });
-      const cases = parseTestCaseWorkbook(workbook, [], "_test_cases", ["Basic_Functional_test"]);
+      const indexedSheets = resolveIndexedTestSheets(workbook);
+      const cases = parseTestCaseWorkbook(workbook, ["index", "Testings Info", "defect tracker"], "", indexedSheets, {
+        onlyIncludedSheets: indexedSheets.length > 0,
+        allowMissingCaseId: true
+      });
 
       const nurseryFeeder = products.find(product => product.id === "nursery-feeder");
-      nurseryFeeder.cases = cases;
-      nurseryFeeder.tests = cases.length;
-      nurseryFeeder.executed = cases.filter(testCase => isCountedAsExecuted(testCaseFields(testCase).status)).length;
-      nurseryFeeder.pass = cases.filter(testCase => ["PASS", "PASSED"].includes(testCaseFields(testCase).status.toUpperCase())).length;
-      nurseryFeeder.fail = cases.filter(testCase => ["FAIL", "FAILED"].includes(testCaseFields(testCase).status.toUpperCase())).length;
-      nurseryFeeder.blocked = cases.filter(testCase => testCaseFields(testCase).status.toUpperCase() === "BLOCKED").length;
+      applyWorkbookCaseMetrics(nurseryFeeder, cases);
       nurseryFeederWorkbookState = "loaded";
       refreshNurseryFeederViews(nurseryFeeder);
     } catch (error) {
       nurseryFeederWorkbookState = "error";
       nurseryFeederWorkbookError = error.message;
-      console.error("Unable to load Nursery Feeder test cases from Nursery_Feeder_Test_Cases.xlsx.", error);
+      console.error("Unable to load Nursery Feeder test cases from Nursery_Feeder_Test_Cases_updated.xlsx.", error);
       refreshNurseryFeederViews(products.find(product => product.id === "nursery-feeder"));
     }
   })();
@@ -321,12 +344,7 @@ async function loadPM250Workbook() {
       const workbook = XLSX.read(await response.arrayBuffer(), { type: "array" });
       const cases = parseTestCaseWorkbook(workbook);
       const pm250 = products.find(product => product.id === "pm250-max");
-      pm250.cases = cases;
-      pm250.tests = cases.length;
-      pm250.executed = cases.filter(testCase => isCountedAsExecuted(testCaseFields(testCase).status)).length;
-      pm250.pass = cases.filter(testCase => ["PASS", "PASSED"].includes(testCaseFields(testCase).status.toUpperCase())).length;
-      pm250.fail = cases.filter(testCase => ["FAIL", "FAILED"].includes(testCaseFields(testCase).status.toUpperCase())).length;
-      pm250.blocked = cases.filter(testCase => testCaseFields(testCase).status.toUpperCase() === "BLOCKED").length;
+      applyWorkbookCaseMetrics(pm250, cases);
       pm250WorkbookState = "loaded";
       refreshPM250Views(pm250);
     } catch (error) {
@@ -356,12 +374,7 @@ async function loadFishFeederWorkbook() {
         onlyIncludedSheets: indexedSheets.length > 0
       });
       const fishFeeder = products.find(product => product.id === "fish-feeder");
-      fishFeeder.cases = cases;
-      fishFeeder.tests = cases.length;
-      fishFeeder.executed = cases.filter(testCase => isCountedAsExecuted(testCaseFields(testCase).status)).length;
-      fishFeeder.pass = cases.filter(testCase => ["PASS", "PASSED"].includes(testCaseFields(testCase).status.toUpperCase())).length;
-      fishFeeder.fail = cases.filter(testCase => ["FAIL", "FAILED"].includes(testCaseFields(testCase).status.toUpperCase())).length;
-      fishFeeder.blocked = cases.filter(testCase => testCaseFields(testCase).status.toUpperCase() === "BLOCKED").length;
+      applyWorkbookCaseMetrics(fishFeeder, cases);
       fishFeeder.status = fishFeeder.executed > 0
         ? (fishFeeder.executed >= fishFeeder.tests ? "Validation Complete" : "In Validation")
         : "Open";
@@ -412,14 +425,14 @@ function metrics(item) {
   const executed = item.executed ?? cases.filter(testCase => isCountedAsExecuted(testCaseFields(testCase).status)).length;
   const pass = item.pass ?? cases.filter(testCase => ["PASS", "PASSED"].includes(testCaseFields(testCase).status.toUpperCase())).length;
   const fail = item.fail ?? cases.filter(testCase => ["FAIL", "FAILED"].includes(testCaseFields(testCase).status.toUpperCase())).length;
+  const pending = item.pending ?? cases.filter(testCase => isExplicitPendingStatus(testCaseFields(testCase).status)).length;
   const blocked = item.blocked ?? cases.filter(testCase => testCaseFields(testCase).status.toUpperCase() === "BLOCKED").length;
-  const pending = Math.max(tests - executed - blocked, 0);
   const progress = item.progress ?? pct(executed, tests);
   return { tests, executed, pass, fail, blocked, pending, progress, passRate: pct(pass, executed) };
 }
 function allItems() {
   return [
-    ...products.map(p => ({ area: "Products", id: p.id, name: p.name, status: p.status, cases: p.cases, tests: p.tests, executed: p.executed, pass: p.pass, fail: p.fail, blocked: p.blocked, progress: p.progress })),
+    ...products.map(p => ({ area: "Products", id: p.id, year: p.year, name: p.name, status: p.status, cases: p.cases, tests: p.tests, executed: p.executed, pass: p.pass, fail: p.fail, pending: p.pending, blocked: p.blocked, progress: p.progress })),
     ...Object.entries(areaData).flatMap(([area, items]) => items.map((x, i) => ({ ...x, area: area === "fieldIssues" ? "Field Issues" : area === "rnd" ? "R&D" : area === "thirdParty" ? "3rd Party" : area[0].toUpperCase() + area.slice(1), id: `${area}-${i}` })))
   ];
 }
@@ -442,7 +455,9 @@ function renderOverview() {
     "nitAreaToggle",
     "thirdPartyAreaToggle",
     "peProjectSectionToggle",
-    "factoryHandoverPortfolioToggle"
+    "peProject2026YearToggle",
+    "factoryHandoverPortfolioToggle",
+    "factoryHandover2026YearToggle"
   ].forEach(bindSectionAccordion);
   renderAggregatedStatusSummary([
     ...areaData.sourcing,
@@ -461,6 +476,7 @@ function renderOverview() {
   renderAreaYearAccordions("nit", "NIT", "nitExpandableList", "nitStatusSummary");
   renderAreaYearAccordions("thirdParty", "3rd Party", "thirdPartyExpandableList", "thirdPartyStatusSummary");
   renderFactoryHandoverPortfolioTable();
+  renderPEYearSummary();
   renderPortfolioCharts();
   // Auto-load ALL Excel projects from projectsConfig so PE chart renders on the overview page.
   // Adding a new project to projectsConfig is all that's needed — it loads automatically here.
@@ -484,17 +500,15 @@ function renderValidationPortfolioKpis() {
     else if (status.includes("progress") || status.includes("in validation")) counts.inProgress++;
     else if (status.includes("park")) counts.parked++;
     else if (status.includes("complete")) counts.completed++;
-    else if (status.includes("reject")) counts.rejected++;
     return counts;
-  }, { total: 0, open: 0, inProgress: 0, parked: 0, completed: 0, rejected: 0 });
+  }, { total: 0, open: 0, inProgress: 0, parked: 0, completed: 0 });
 
   kpiContainer.innerHTML = [
     kpi("Total", summary.total),
     kpi("Open", summary.open),
     kpi("In Progress", summary.inProgress),
     kpi("Parked", summary.parked),
-    kpi("Completed", summary.completed),
-    kpi("Rejected", summary.rejected)
+    kpi("Completed", summary.completed)
   ].join("");
 }
 
@@ -628,7 +642,7 @@ function renderAreaYearAccordions(areaKey, areaTitle, containerId, summaryId) {
             data-accordion-scope="validation-area-years-${areaKey}" aria-expanded="false" aria-controls="${yearContentId}">
             <span class="section-accordion-chevron" aria-hidden="true">›</span>
             <span class="section-accordion-copy">
-              <h3>${year} ${escapeHtml(areaTitle)}</h3>
+              <h3>${year}</h3>
               <p>${year} ${escapeHtml(areaTitle)} validation activities.</p>
             </span>
           </button>
@@ -648,19 +662,25 @@ function renderAreaYearAccordions(areaKey, areaTitle, containerId, summaryId) {
   });
 }
 
+function statusSummaryTableMarkup(counts, ariaLabel = "Status summary") {
+  const { total, open, inProgress, parked, complete } = counts;
+  return `<table class="status-summary-table" aria-label="${escapeHtml(ariaLabel)}">
+    <thead><tr><th scope="col">Total</th><th class="status-summary-open" scope="col">Open</th><th class="status-summary-progress" scope="col">In Progress</th><th class="status-summary-parked" scope="col">Parked</th><th class="status-summary-completed" scope="col">Completed</th></tr></thead>
+    <tbody><tr><td>${total}</td><td class="status-summary-open">${open}</td><td class="status-summary-progress">${inProgress}</td><td class="status-summary-parked">${parked}</td><td class="status-summary-completed">${complete}</td></tr></tbody>
+  </table>`;
+}
+
 function renderExpandableList(items, containerId, countId, summaryId = null, areaContext = null) {
-  const { total, open, inProgress, parked, complete, rejects } = getValidationStatusCounts(items);
+  const counts = getValidationStatusCounts(items);
+  const { total, open, inProgress, parked, complete } = counts;
 
   if (countId && $(countId)) {
-    $(countId).innerHTML = `<span style="font-size:12px; color:#6b7280; font-weight:normal;">Total: <strong style="color:#111827">${total}</strong> &nbsp;|&nbsp; Open: <strong style="color:#111827">${open}</strong> &nbsp;|&nbsp; In Progress: <strong style="color:#1769e0">${inProgress}</strong> &nbsp;|&nbsp; Parked: <strong style="color:#7656ad">${parked}</strong> &nbsp;|&nbsp; Completed: <strong style="color:var(--success)">${complete}</strong> &nbsp;|&nbsp; Rejected: <strong style="color:var(--danger)">${rejects}</strong></span>`;
+    $(countId).innerHTML = `<span style="font-size:12px; color:#6b7280; font-weight:normal;">Total: <strong style="color:#111827">${total}</strong> &nbsp;|&nbsp; Open: <strong style="color:#111827">${open}</strong> &nbsp;|&nbsp; In Progress: <strong style="color:#1769e0">${inProgress}</strong> &nbsp;|&nbsp; Parked: <strong style="color:#7656ad">${parked}</strong> &nbsp;|&nbsp; Completed: <strong style="color:var(--success)">${complete}</strong></span>`;
   }
 
   const summaryEl = summaryId ? $(summaryId) : null;
   if (summaryEl) {
-    summaryEl.innerHTML = `<table class="status-summary-table" aria-label="Status summary">
-      <thead><tr><th scope="col">Total</th><th class="status-summary-open" scope="col">Open</th><th class="status-summary-progress" scope="col">In Progress</th><th class="status-summary-parked" scope="col">Parked</th><th class="status-summary-completed" scope="col">Completed</th><th class="status-summary-rejected" scope="col">Rejected</th></tr></thead>
-      <tbody><tr><td>${total}</td><td class="status-summary-open">${open}</td><td class="status-summary-progress">${inProgress}</td><td class="status-summary-parked">${parked}</td><td class="status-summary-completed">${complete}</td><td class="status-summary-rejected">${rejects}</td></tr></tbody>
-    </table>`;
+    summaryEl.innerHTML = statusSummaryTableMarkup(counts);
   }
 
   const listEl = $(containerId);
@@ -791,14 +811,13 @@ function renderExpandableList(items, containerId, countId, summaryId = null, are
 }
 
 function getValidationStatusCounts(items) {
-  const counts = { total: items.length, open: 0, inProgress: 0, parked: 0, complete: 0, rejects: 0 };
+  const counts = { total: items.length, open: 0, inProgress: 0, parked: 0, complete: 0 };
   items.forEach(item => {
     const status = (item.status || "").toLowerCase();
     if (status.includes("open")) counts.open++;
     else if (status.includes("progress") || status.includes("in validation")) counts.inProgress++;
     else if (status.includes("park")) counts.parked++;
     else if (status.includes("complete")) counts.complete++;
-    else if (status.includes("reject")) counts.rejects++;
   });
   return counts;
 }
@@ -806,11 +825,7 @@ function getValidationStatusCounts(items) {
 function renderAggregatedStatusSummary(items, containerId, label) {
   const summaryEl = $(containerId);
   if (!summaryEl) return;
-  const { total, open, inProgress, parked, complete, rejects } = getValidationStatusCounts(items);
-  summaryEl.innerHTML = `<table class="status-summary-table" aria-label="${label} status summary">
-    <thead><tr><th scope="col">Total</th><th class="status-summary-open" scope="col">Open</th><th class="status-summary-progress" scope="col">In Progress</th><th class="status-summary-parked" scope="col">Parked</th><th class="status-summary-completed" scope="col">Completed</th><th class="status-summary-rejected" scope="col">Rejected</th></tr></thead>
-    <tbody><tr><td>${total}</td><td class="status-summary-open">${open}</td><td class="status-summary-progress">${inProgress}</td><td class="status-summary-parked">${parked}</td><td class="status-summary-completed">${complete}</td><td class="status-summary-rejected">${rejects}</td></tr></tbody>
-  </table>`;
+  summaryEl.innerHTML = statusSummaryTableMarkup(getValidationStatusCounts(items), `${label} status summary`);
 }
 
 window.toggleExpand = function(containerId, index) {
@@ -824,26 +839,51 @@ window.toggleExpand = function(containerId, index) {
   });
 };
 
+function yearSummaryTableMarkup(rows, ariaLabel) {
+  return `<table class="overall-year-table" aria-label="${escapeHtml(ariaLabel)}">
+    <thead><tr><th scope="col">Year</th><th scope="col">Total</th></tr></thead>
+    <tbody>${rows.map(([year, count]) => `<tr><td>${year}</td><td>${count}</td></tr>`).join("")}</tbody>
+  </table>`;
+}
+
+function renderOverallYearSummary(items) {
+  const summaryEl = $("overallYearSummary");
+  if (!summaryEl) return;
+  const counts = new Map();
+  items.forEach(item => {
+    if (!item.year) return;
+    counts.set(item.year, (counts.get(item.year) || 0) + 1);
+  });
+  const years = [...counts.entries()].sort((a, b) => a[0] - b[0]);
+  summaryEl.innerHTML = yearSummaryTableMarkup(years, "Year-wise validation summary");
+}
+
+function renderPEYearSummary() {
+  const summaryEl = $("peYearSummary");
+  if (!summaryEl) return;
+  summaryEl.innerHTML = yearSummaryTableMarkup([[2025, 0], [2026, 3]], "Product Engineering year-wise summary");
+}
+
 function renderPortfolioCharts() {
   const items = allItems();
-  let open = 0, inProgress = 0, parked = 0, complete = 0, rejects = 0;
+  renderOverallYearSummary(items);
+  let open = 0, inProgress = 0, parked = 0, complete = 0;
   items.forEach(x => {
     let st = (x.status || "").toLowerCase();
     if (st.includes("open")) open++;
     else if (st.includes("progress") || st.includes("in validation")) inProgress++;
     else if (st.includes("park")) parked++;
     else if (st.includes("complete")) complete++;
-    else if (st.includes("reject")) rejects++;
   });
 
   if (window.statusChart) statusChart.destroy();
   statusChart = new Chart($("portfolioStatusChart"), { 
     type: "doughnut", 
     data: { 
-      labels: ["Open", "In Progress", "Parked", "Completed", "Rejected"], 
+      labels: ["Open", "In Progress", "Parked", "Completed"], 
       datasets: [{ 
-        data: [open, inProgress, parked, complete, rejects],
-        backgroundColor: ["#6b7280", "#3b82f6", "#8b5cf6", "#10b981", "#ef4444"]
+        data: [open, inProgress, parked, complete],
+        backgroundColor: ["#6b7280", "#3b82f6", "#8b5cf6", "#10b981"]
       }] 
     }, 
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } } 
@@ -948,12 +988,12 @@ function renderPEPortfolioTable() {
     // Future: increment rejectedCount when a rejected field is available in the data
   });
 
-  if (summaryEl) {
-    summaryEl.innerHTML = `<table class="status-summary-table" aria-label="Part Qualification project status summary">
+  const summaryMarkup = `<table class="status-summary-table" aria-label="Part Qualification project status summary">
       <thead><tr><th scope="col">Total</th><th class="status-summary-open" scope="col">Open</th><th class="status-summary-progress" scope="col">In Progress</th><th class="status-summary-parked" scope="col">Parked</th><th class="status-summary-completed" scope="col">Completed</th><th class="status-summary-rejected" scope="col">Rejected</th></tr></thead>
       <tbody><tr><td>${loaded.length}</td><td class="status-summary-open">${openCount}</td><td class="status-summary-progress">${inProgressCount}</td><td class="status-summary-parked">${parkedCount}</td><td class="status-summary-completed">${completedCount}</td><td class="status-summary-rejected">${rejectedCount}</td></tr></tbody>
     </table>`;
-  }
+  if (summaryEl) summaryEl.innerHTML = summaryMarkup;
+  if ($("peProject2026StatusSummary")) $("peProject2026StatusSummary").innerHTML = summaryMarkup;
 
   listEl.innerHTML = `<table class="portfolio-items-table pe-projects-table">
     <thead>
@@ -1052,8 +1092,9 @@ function renderProductValidationData(item) {
       : "";
   }
 
+  const executionBarColor = m.progress <= 20 ? "var(--danger)" : m.progress <= 80 ? "#39ff14" : "var(--success)";
   $("executionPercent").textContent = m.progress + "%"; $("executionBar").style.width = m.progress + "%";
-  $("executionBar").style.background = progressColor(m.progress);
+  $("executionBar").style.background = executionBarColor;
 
   if (isAreaDetail) {
     if (failurePendingGrid) failurePendingGrid.hidden = true;
@@ -1215,7 +1256,7 @@ function renderCases(cases) {
     const workbookError = selectedProduct.id === "pm250-max" ? pm250WorkbookError
       : selectedProduct.id === "nursery-feeder" ? nurseryFeederWorkbookError : fishFeederWorkbookError;
     const workbookName = selectedProduct.id === "pm250-max" ? "PM250_Max_Test_Cases.xlsx"
-      : selectedProduct.id === "nursery-feeder" ? "Nursery_Feeder_Test_Cases.xlsx" : "Fish_Feeder_Test_Cases.xlsx";
+      : selectedProduct.id === "nursery-feeder" ? "Nursery_Feeder_Test_Cases_updated.xlsx" : "Fish_Feeder_Test_Cases.xlsx";
     if (workbookState !== "loaded") {
       const loading = workbookState === "loading";
       $("resultCount").textContent = loading ? "Loading workbook…" : "Workbook unavailable";
@@ -1259,24 +1300,29 @@ function renderProductCategoryChart(cases) {
   const summaries = new Map();
   cases.forEach(testCase => {
     const fields = testCaseFields(testCase);
-    if (!summaries.has(fields.category)) summaries.set(fields.category, { total: 0, executed: 0, pass: 0, fail: 0, blocked: 0 });
+    if (!summaries.has(fields.category)) summaries.set(fields.category, { total: 0, executed: 0, pass: 0, fail: 0, pending: 0, blocked: 0 });
     const summary = summaries.get(fields.category);
     const status = fields.status.trim().toUpperCase();
     summary.total++;
     if (isCountedAsExecuted(status)) summary.executed++;
     if (["PASS", "PASSED"].includes(status)) summary.pass++;
     else if (["FAIL", "FAILED"].includes(status)) summary.fail++;
+    else if (isExplicitPendingStatus(status)) summary.pending++;
     else if (status === "BLOCKED") summary.blocked++;
   });
 
-  const categories = [...summaries.entries()];
+  const categories = [...summaries.entries()].sort(([a], [b]) => {
+    const aIsRtm = a.trim().toLowerCase() === "rtm";
+    const bIsRtm = b.trim().toLowerCase() === "rtm";
+    return aIsRtm === bIsRtm ? 0 : aIsRtm ? -1 : 1;
+  });
   if ($("categoryTotalCount")) $("categoryTotalCount").textContent = `${cases.length} test cases`;
   $("pm250CategoryLegend").innerHTML = `
     <div class="pm250-category-legend-header" aria-hidden="true">
       <span></span><span>CATEGORY</span><span>TOTAL</span><span>PASS</span><span>FAIL</span><span>PENDING</span><span>PROGRESS</span>
     </div>
     ${categories.map(([category, summary], index) => {
-    const pending = Math.max(summary.total - summary.executed - summary.blocked, 0);
+    const pending = summary.pending;
     const progress = pct(summary.executed, summary.total);
     return `
     <div class="pm250-category-legend-item">
@@ -1325,8 +1371,7 @@ function renderProductCategoryChart(cases) {
             label: context => ` ${context.label}: ${context.raw} test case${context.raw === 1 ? "" : "s"}`,
             afterLabel: context => {
               const summary = categories[context.dataIndex][1];
-              const pending = Math.max(summary.total - summary.executed - summary.blocked, 0);
-              return [`PASS: ${summary.pass}`, `FAIL: ${summary.fail}`, `PENDING: ${pending}`];
+              return [`PASS: ${summary.pass}`, `FAIL: ${summary.fail}`, `PENDING: ${summary.pending}`];
             }
           }
         }
@@ -1336,12 +1381,14 @@ function renderProductCategoryChart(cases) {
 }
 
 function resetValidationPortfolioAccordions() {
-  const validationPortfolio = $("validationPortfolioView");
-  if (!validationPortfolio) return;
+  ["validationPortfolioView", "productPortfolioView"].forEach(viewId => {
+    const portfolio = $(viewId);
+    if (!portfolio) return;
 
-  validationPortfolio.querySelectorAll(".section-accordion-toggle[data-accordion-scope]").forEach(toggle => {
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.closest(".panel")?.classList.remove("is-expanded");
+    portfolio.querySelectorAll(".section-accordion-toggle[data-accordion-scope]").forEach(toggle => {
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.closest(".panel")?.classList.remove("is-expanded");
+    });
   });
 }
 
@@ -1408,10 +1455,12 @@ function renderFactoryHandoverPortfolioTable() {
     return counts;
   }, { total: 0, open: 0, inProgress: 0, parked: 0, completed: 0, rejected: 0 });
 
-  summaryEl.innerHTML = `<table class="status-summary-table" aria-label="Factory Handover project status summary">
+  const summaryMarkup = `<table class="status-summary-table" aria-label="Factory Handover project status summary">
     <thead><tr><th scope="col">Total</th><th class="status-summary-open" scope="col">Open</th><th class="status-summary-progress" scope="col">In Progress</th><th class="status-summary-parked" scope="col">Parked</th><th class="status-summary-completed" scope="col">Completed</th><th class="status-summary-rejected" scope="col">Rejected</th></tr></thead>
     <tbody><tr><td>${summary.total}</td><td class="status-summary-open">${summary.open}</td><td class="status-summary-progress">${summary.inProgress}</td><td class="status-summary-parked">${summary.parked}</td><td class="status-summary-completed">${summary.completed}</td><td class="status-summary-rejected">${summary.rejected}</td></tr></tbody>
   </table>`;
+  summaryEl.innerHTML = summaryMarkup;
+  if ($("factoryHandover2026StatusSummary")) $("factoryHandover2026StatusSummary").innerHTML = summaryMarkup;
 
   tableEl.innerHTML = `<table class="portfolio-items-table factory-handover-projects-table">
     <thead><tr><th scope="col">Project</th><th scope="col">Overall Progress</th></tr></thead>
