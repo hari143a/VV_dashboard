@@ -26,8 +26,24 @@
         <div class="nav-section">
           <div class="nav-section-title liquid-heading">VERIFICATION &amp; VALIDATION</div>
         </div>
-        <button type="button" class="nav-item" data-view="products"><span
-            class="nav-icon">▦</span><span>Products</span></button>
+        <div class="nav-subsection">
+          <div class="nav-section">
+            <button type="button" class="nav-section-title nav-section-toggle" aria-expanded="false"
+              aria-controls="productsNavItems">
+              <span class="nav-icon" aria-hidden="true">▦</span>
+              <span>Products</span>
+              <span class="nav-section-chevron" aria-hidden="true">›</span>
+            </button>
+          </div>
+          <div class="nav-subsection-content" id="productsNavItems">
+            <div class="nav-subsection-inner">
+              <button type="button" class="nav-item" data-view="products2025"><span
+                  class="nav-icon">▦</span><span>2025 Products</span></button>
+              <button type="button" class="nav-item" data-view="products2026"><span
+                  class="nav-icon">▦</span><span>2026 Products</span></button>
+            </div>
+          </div>
+        </div>
         <div class="nav-subsection">
           <div class="nav-section">
             <button type="button" class="nav-section-title nav-section-toggle" aria-expanded="false"
@@ -163,21 +179,7 @@
             <p>Every validation area is displayed using the same test-case metrics.</p>
           </div>
         </div>
-        <div class="area-section products-section">
-          <div class="panel products-card">
-            <div class="area-title products-area-title">
-              <button type="button" class="section-accordion-toggle" id="productsSectionToggle"
-                data-accordion-scope="validation-groups"
-                aria-expanded="false" aria-controls="productsExpandableList">
-                <span class="section-accordion-chevron" aria-hidden="true">›</span>
-                <span class="area-icon products">▤</span>
-                <span class="section-accordion-copy">
-                  <h3>Products</h3>
-                  <p>Product and product validation activities.</p>
-                </span>
-              </button>
-              <div id="productsStatusSummary" class="products-status-summary"></div>
-            </div>
+        <div class="area-section validation-group-section products-section">
           <style>
             .expandable-item { border-bottom: 1px solid #f3f4f6; transition: background-color 0.2s ease; }
             .expandable-item:last-child { border-bottom: none; }
@@ -203,9 +205,62 @@
             .status-badge.rejected { background-color: #fee2e2; color: #991b1b; }
             .status-badge.open { background-color: #f3f4f6; color: #374151; }
           </style>
-            <div class="section-accordion-content">
-              <div class="section-accordion-inner">
-                <div id="productsExpandableList"></div>
+          <div class="panel validation-group-card">
+            <div class="area-title validation-group-title">
+              <button type="button" class="section-accordion-toggle" id="productsSectionToggle"
+                data-accordion-scope="validation-groups"
+                aria-expanded="false" aria-controls="productsYearContent">
+                <span class="section-accordion-chevron" aria-hidden="true">›</span>
+                <span class="area-icon products">▤</span>
+                <span class="section-accordion-copy">
+                  <h3>Products</h3>
+                  <p>Product and product validation activities.</p>
+                </span>
+              </button>
+              <div id="productsStatusSummary" class="portfolio-status-summary"></div>
+            </div>
+            <div class="section-accordion-content" id="productsYearContent">
+              <div class="validation-group-inner">
+                <div class="validation-child-sections">
+                  <div class="area-section portfolio-summary-section">
+                    <div class="panel portfolio-summary-card">
+                      <div class="area-title">
+                        <button type="button" class="section-accordion-toggle" id="products2025AreaToggle"
+                          data-accordion-scope="validation-areas" aria-expanded="false" aria-controls="products2025AreaContent">
+                          <span class="section-accordion-chevron" aria-hidden="true">›</span>
+                          <span class="area-icon products">▤</span>
+                          <span class="section-accordion-copy">
+                            <h3>2025 Products</h3>
+                            <p>2025 product validation activities.</p>
+                          </span>
+                        </button>
+                        <div id="products2025StatusSummary" class="portfolio-status-summary"></div>
+                      </div>
+                      <div class="section-accordion-content" id="products2025AreaContent">
+                        <div class="section-accordion-inner validation-child-table"><div id="products2025ExpandableList"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="area-section portfolio-summary-section">
+                    <div class="panel portfolio-summary-card">
+                      <div class="area-title">
+                        <button type="button" class="section-accordion-toggle" id="products2026AreaToggle"
+                          data-accordion-scope="validation-areas" aria-expanded="false" aria-controls="products2026AreaContent">
+                          <span class="section-accordion-chevron" aria-hidden="true">›</span>
+                          <span class="area-icon products">▤</span>
+                          <span class="section-accordion-copy">
+                            <h3>2026 Products</h3>
+                            <p>2026 product validation activities.</p>
+                          </span>
+                        </button>
+                        <div id="products2026StatusSummary" class="portfolio-status-summary"></div>
+                      </div>
+                      <div class="section-accordion-content" id="products2026AreaContent">
+                        <div class="section-accordion-inner validation-child-table"><div id="products2026ExpandableList"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -423,7 +478,7 @@
       <section id="productsView" class="view">
         <div class="page-intro">
           <div>
-            <h2>Products</h2>
+            <h2 id="productsPageTitle">Products</h2>
             <p>Product validation status and test-case execution. Product names remain out of the sidebar to keep it
               clean as the portfolio grows.</p>
           </div>
@@ -500,10 +555,6 @@
               <canvas id="pm250CategoryChart" role="img" aria-label="Test case counts by category"></canvas>
             </div>
             <div>
-              <div class="pm250-status-legend" aria-label="Status colors">
-                <span><i class="pm250-status-dot pass"></i>PASS</span>
-                <span><i class="pm250-status-dot fail"></i>FAIL</span>
-              </div>
               <div id="pm250CategoryLegend" class="pm250-category-legend"></div>
             </div>
           </div>

@@ -1,75 +1,75 @@
 const areaData = {
   sourcing: [
     {
-      name: "Mono Solar Panel - Sirius", status: "In Validation", description: "Sourcing validation for Mono Solar Panel - Sirius.", tests: 20, executed: 10, pass: 0, fail: 0, blocked: 0, progress: 50, cases: []
+      year: 2026, name: "Mono Solar Panel - Sirius", status: "In Validation", description: "Sourcing validation for Mono Solar Panel - Sirius.", tests: 20, executed: 10, pass: 0, fail: 0, blocked: 0, progress: 50, cases: []
     },
     {
-      name: "Mono Solar Panel - Ananya", status: "In Validation", description: "Sourcing validation for Mono Solar Panel - Ananya.", tests: 18, executed: 9, pass: 0, fail: 0, blocked: 0, progress: 50, cases: []
+      year: 2026, name: "Mono Solar Panel - Ananya", status: "In Validation", description: "Sourcing validation for Mono Solar Panel - Ananya.", tests: 18, executed: 9, pass: 0, fail: 0, blocked: 0, progress: 50, cases: []
     }
   ],
   fieldIssues: [
     {
-      name: "Aero Wing Disk", status: "Open", description: "Field issue validation covering corrective action effectiveness and repeatability.", tests: 112, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 0, cases: [
+      year: 2026, name: "Aero Wing Disk", status: "Open", description: "Field issue validation covering corrective action effectiveness and repeatability.", tests: 112, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 0, cases: [
         ["AWD-001", "Inspection", "Visual condition verification", "NOT EXECUTED", "High"], ["AWD-002", "Functional", "Disk operation after corrective action", "NOT EXECUTED", "High"], ["AWD-003", "Reliability", "Repeated operation verification", "NOT EXECUTED", "Medium"]]
     }
   ],
   quality: [
     {
-      name: "Motor Lug - Disp Motor", status: "Validation Complete", description: "Quality verification of Motor Lug - Disp Motor.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+      year: 2026, name: "Motor Lug - Disp Motor", status: "Validation Complete", description: "Quality verification of Motor Lug - Disp Motor.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
     },
     {
-      name: "Conduit Cable", status: "Validation Complete", description: "Quality verification of PM250 conduit cable assembly and installation condition.", tests: 180, executed: 180, pass: 176, fail: 4, blocked: 0, progress: 100, cases: [
+      year: 2026, name: "Conduit Cable", status: "Validation Complete", description: "Quality verification of PM250 conduit cable assembly and installation condition.", tests: 180, executed: 180, pass: 176, fail: 4, blocked: 0, progress: 100, cases: [
         ["QC-001", "Inspection", "Cable routing inspection", "PASS", "High"], ["QC-002", "Mechanical", "Bend and strain verification", "PASS", "Medium"], ["QC-003", "Electrical", "Continuity verification", "PASS", "High"], ["QC-004", "Environmental", "Protection / sealing verification", "FAIL", "High"]]
     },
     {
-      name: "Ferrite Bead - Doser Cable", status: "Validation Complete", description: "Quality verification of Ferrite Bead - Doser Cable.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+      year: 2026, name: "Ferrite Bead - Doser Cable", status: "Validation Complete", description: "Quality verification of Ferrite Bead - Doser Cable.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
     }
   ],
   rnd: [
     {
-      name: "Hopper Material", status: "Validation Complete", description: "Engineering validation of Hopper Material.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+      year: 2025, name: "Hopper Material", status: "Validation Complete", description: "Engineering validation of Hopper Material.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
     },
     {
-      name: "Lump Cutter - And On Lights", status: "Validation Complete", description: "Engineering validation of Lump Cutter - And On Lights.", tests: 210, executed: 210, pass: 208, fail: 2, blocked: 0, progress: 100, cases: [
+      year: 2026, name: "Lump Cutter - And On Lights", status: "Validation Complete", description: "Engineering validation of Lump Cutter - And On Lights.", tests: 210, executed: 210, pass: 208, fail: 2, blocked: 0, progress: 100, cases: [
         ["LC-001", "Functional", "Light operation verification", "PASS", "High"], ["LC-002", "Electrical", "Power consumption", "PASS", "Medium"], ["LC-003", "Safety", "Visibility at distance", "PASS", "High"]]
     },
     {
-      name: "PM250 Max Top LID Comparision", status: "Validation Complete", description: "Engineering validation of PM250 Max Top LID Comparision.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+      year: 2026, name: "PM250 Max Top LID Comparision", status: "Validation Complete", description: "Engineering validation of PM250 Max Top LID Comparision.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
     },
     {
-      name: "WiFi PM Load Test", status: "Validation Complete", description: "Engineering validation of WiFi PM Load Test.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+      year: 2026, name: "WiFi PM Load Test", status: "Validation Complete", description: "Engineering validation of WiFi PM Load Test.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
     },
     {
-      name: "Nursery Feeder Wind Performance", status: "Validation Complete", description: "Engineering validation of Nursery Feeder Wind Performance.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+      year: 2026, name: "Nursery Feeder Wind Performance", status: "Validation Complete", description: "Engineering validation of Nursery Feeder Wind Performance.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
     }
   ],
   thirdParty: [
     {
-      name: "EVT IP rating", status: "Validation Complete", description: "Third-party validation of EVT IP rating compliance.", tests: 140, executed: 140, pass: 135, fail: 5, blocked: 0, progress: 100, cases: [
+      year: 2026, name: "EVT IP rating", status: "Validation Complete", description: "Third-party validation of EVT IP rating compliance.", tests: 140, executed: 140, pass: 135, fail: 5, blocked: 0, progress: 100, cases: [
         ["IP-001", "Environmental", "Water ingress test", "PASS", "High"], ["IP-002", "Environmental", "Dust ingress test", "FAIL", "High"], ["IP-003", "Mechanical", "Seal integrity", "NOT EXECUTED", "Medium"]]
     }
   ],
   nit: [
     {
-      name: "Poly Solar Panel Specs", status: "Validation Complete", description: "Validation of Poly Solar Panel Specs.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+      year: 2025, name: "Poly Solar Panel Specs", status: "Validation Complete", description: "Validation of Poly Solar Panel Specs.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
     },
     {
-      name: "Nursery Feeder Prime Mover", status: "Validation Complete", description: "Validation of Nursery Feeder Prime Mover.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+      year: 2025, name: "Nursery Feeder Prime Mover", status: "Validation Complete", description: "Validation of Nursery Feeder Prime Mover.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
     },
     {
-      name: "PM 250 Max", status: "Validation Complete", description: "NIT validation of PM 250 Max.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+      year: 2025, name: "PM 250 Max", status: "Validation Complete", description: "NIT validation of PM 250 Max.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
     },
     {
-      name: "EVT Product Chamber Test", status: "Validation Complete", description: "Validation of EVT Product Chamber Test.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+      year: 2026, name: "EVT Product Chamber Test", status: "Validation Complete", description: "Validation of EVT Product Chamber Test.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
     },
     {
-      name: "FF DND Kit Chamber Test", status: "Validation Complete", description: "Validation of FF DND Kit Chamber Test.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+      year: 2026, name: "FF DND Kit Chamber Test", status: "Validation Complete", description: "Validation of FF DND Kit Chamber Test.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
     },
     {
-      name: "Solar Simulation", status: "In Validation", description: "Validation of Solar Simulation.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 50, cases: []
+      year: 2026, name: "Solar Simulation", status: "In Validation", description: "Validation of Solar Simulation.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 50, cases: []
     },
     {
-      name: "Motor Test Bench", status: "In Validation", description: "Validation of Motor Test Bench.", tests: 135, executed: 68, pass: 64, fail: 4, blocked: 0, progress: 50, cases: [
+      year: 2026, name: "Motor Test Bench", status: "In Validation", description: "Validation of Motor Test Bench.", tests: 135, executed: 68, pass: 64, fail: 4, blocked: 0, progress: 50, cases: [
         ["MTB-001", "Functional", "Motor operation", "PASS", "High"], ["MTB-002", "Electrical", "Power consumption", "PASS", "Medium"], ["MTB-003", "Safety", "Emergency stop", "FAIL", "High"]]
     }
   ]
@@ -77,22 +77,22 @@ const areaData = {
 
 const products = [
   {
-    id: "pm250-max", name: "PM 250 Max", status: "Parked", description: "Validation program for PM 250 Max feeding platform and associated controls.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, cases: []
+    id: "china-air-blown-feeder", year: 2025, name: "China Air Blown Feeder", status: "Validation Complete", description: "Validation program for China Air Blown Feeder.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
   },
   {
-    id: "nursery-feeder", name: "Nursery Feeder", status: "In Validation", description: "Nursery Feeder validation covering movement, feeding, safety, reliability and serviceability.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, cases: []
+    id: "integrated-st", year: 2025, name: "Integrated ST", status: "Validation Complete", description: "Validation program for Integrated ST.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
   },
   {
-    id: "fish-feeder", name: "Fish Feeder", status: "Open", description: "Validation dashboard for Fish Feeder monitoring and pond data workflows.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, cases: []
+    id: "pm250-max", year: 2026, name: "PM 250 Max", status: "Parked", description: "Validation program for PM 250 Max feeding platform and associated controls.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, cases: []
   },
   {
-    id: "china-air-blown-feeder", name: "China Air Blown Feeder", status: "Validation Complete", description: "Validation program for China Air Blown Feeder.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+    id: "nursery-feeder", year: 2026, name: "Nursery Feeder", status: "In Validation", description: "Nursery Feeder validation covering movement, feeding, safety, reliability and serviceability.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, cases: []
   },
   {
-    id: "integrated-st", name: "Integrated ST", status: "Validation Complete", description: "Validation program for Integrated ST.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+    id: "fish-feeder", year: 2026, name: "Fish Feeder", status: "In Validation", description: "Validation dashboard for Fish Feeder monitoring and pond data workflows.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, cases: []
   },
   {
-    id: "dashboard", name: "DashBoard", status: "In Validation", description: "Validation program for DashBoard.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 30, cases: []
+    id: "dashboard", year: 2026, name: "DashBoard", status: "In Validation", description: "Validation program for DashBoard.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 30, cases: []
   }
 ];
 
@@ -147,12 +147,13 @@ function testCaseFields(testCase) {
 
 function isCountedAsExecuted(status) {
   const value = String(status || "").trim().toUpperCase();
-  return value !== "" && !["NOT EXECUTED", "NOT RUN", "BLOCKED"].includes(value);
+  return value !== "" && !["NOT EXECUTED", "NOT RUN", "BLOCKED", "PENDING"].includes(value);
 }
 
 function sheetCategoryName(sheetName) {
   const cleaned = sheetName
-    .replace(/_test_cases?$/i, "")
+    .replace(/_?\s*test_?\s*cases?$/i, "")
+    .replace(/_?\s*cases?$/i, "")
     .replace(/_test$/i, "")
     .replace(/_/g, " ")
     .trim()
@@ -160,19 +161,60 @@ function sheetCategoryName(sheetName) {
   const labels = {
     "Basic Functional": "Basic Functionality",
     "Ecudor Schedule": "Ecuador Schedule",
-    "Mechnical": "Mechanical"
+    "Mechnical": "Mechanical",
+    "Rtm": "RTM",
+    "Mtbf": "MTBF",
+    "Mttr": "MTTR"
   };
   return labels[cleaned] || cleaned;
+}
+
+function resolveIndexedTestSheets(workbook) {
+  const indexSheetName = workbook.SheetNames.find(name => name.trim().toLowerCase() === "index");
+  if (!indexSheetName) return [];
+  const rows = XLSX.utils.sheet_to_json(workbook.Sheets[indexSheetName], { header: 1, defval: "", blankrows: false });
+  const moduleAliases = {
+    basic_functional_test: "Basic Functionality",
+    mechnical_test_cases: "Mechanical",
+    mechanical_test_cases: "Mechanical",
+    hardware_test_cases: "Hardware",
+    firmware_test_cases: "Firmware _cases",
+    chargecontroller_test_cases: "charge controller",
+    cloud_communication_test_cases: "Cloud Communication",
+    reliability_test_cases: "Reliability",
+    rtm_test_cases: "RTM",
+    safety_test_cases: "Safety_Test Cases",
+    environmental_test_cases: "Environmental",
+    mttr_test_cases: "MTTR",
+    mtbf_test_cases: "MTBF"
+  };
+  const sheetByLower = new Map(workbook.SheetNames.map(name => [name.trim().toLowerCase(), name]));
+  const normalize = value => String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+  const resolved = [];
+  for (const row of rows.slice(1)) {
+    const rawModule = String(row[0] ?? "").trim();
+    const key = normalize(rawModule);
+    if (!key || key === "total" || key === "percentage") continue;
+    const mapped = moduleAliases[key];
+    const match = (mapped && sheetByLower.get(mapped.toLowerCase()))
+      || sheetByLower.get(rawModule.toLowerCase())
+      || workbook.SheetNames.find(name => normalize(name) === key)
+      || workbook.SheetNames.find(name => normalize(name).startsWith(key.replace(/_test(_cases?)?$/, "")));
+    if (match && !resolved.includes(match)) resolved.push(match);
+  }
+  return resolved;
 }
 
 function parseTestCaseWorkbook(workbook, excludedSheets = [], requiredSheetSuffix = "", includedSheets = [], options = {}) {
   const excluded = new Set(excludedSheets.map(name => name.trim().toLowerCase()));
   const included = new Set(includedSheets.map(name => name.trim().toLowerCase()));
-  const sheets = workbook.SheetNames.filter(name => {
-    const normalizedName = name.trim().toLowerCase();
-    return !excluded.has(normalizedName)
-      && (!requiredSheetSuffix || normalizedName.endsWith(requiredSheetSuffix.toLowerCase()) || included.has(normalizedName));
-  });
+  const sheets = options.onlyIncludedSheets
+    ? includedSheets.filter(name => workbook.SheetNames.includes(name) && !excluded.has(name.trim().toLowerCase()))
+    : workbook.SheetNames.filter(name => {
+      const normalizedName = name.trim().toLowerCase();
+      return !excluded.has(normalizedName)
+        && (!requiredSheetSuffix || normalizedName.endsWith(requiredSheetSuffix.toLowerCase()) || included.has(normalizedName));
+    });
   const cases = [];
   const seenCaseIds = new Set();
   const normalizeHeader = value => String(value).trim().toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -221,7 +263,9 @@ function parseTestCaseWorkbook(workbook, excludedSheets = [], requiredSheetSuffi
         value("Tester", "Tester's name"),
         ...row.map(cell => String(cell ?? "").trim())
       ];
-      entry.pendingReason = value("Pending Reason", "Pending Reasons", "Blocked Reason");
+      const explicitPendingReason = value("Pending Reason", "Pending Reasons", "Blocked Reason");
+      const pendingComments = !isCountedAsExecuted(status) ? value("Comments") : "";
+      entry.pendingReason = explicitPendingReason || pendingComments;
       cases.push(entry);
     });
   });
@@ -307,8 +351,9 @@ async function loadFishFeederWorkbook() {
       if (!response.ok) throw new Error(`Workbook request failed with HTTP ${response.status}.`);
 
       const workbook = XLSX.read(await response.arrayBuffer(), { type: "array" });
-      const cases = parseTestCaseWorkbook(workbook, ["Tests_Info", "defect tracker"], "", [], {
-        deduplicateCaseIds: true
+      const indexedSheets = resolveIndexedTestSheets(workbook);
+      const cases = parseTestCaseWorkbook(workbook, ["Index", "Tests_Info", "defect tracker"], "", indexedSheets, {
+        onlyIncludedSheets: indexedSheets.length > 0
       });
       const fishFeeder = products.find(product => product.id === "fish-feeder");
       fishFeeder.cases = cases;
@@ -317,6 +362,9 @@ async function loadFishFeederWorkbook() {
       fishFeeder.pass = cases.filter(testCase => ["PASS", "PASSED"].includes(testCaseFields(testCase).status.toUpperCase())).length;
       fishFeeder.fail = cases.filter(testCase => ["FAIL", "FAILED"].includes(testCaseFields(testCase).status.toUpperCase())).length;
       fishFeeder.blocked = cases.filter(testCase => testCaseFields(testCase).status.toUpperCase() === "BLOCKED").length;
+      fishFeeder.status = fishFeeder.executed > 0
+        ? (fishFeeder.executed >= fishFeeder.tests ? "Validation Complete" : "In Validation")
+        : "Open";
       fishFeederWorkbookState = "loaded";
       refreshFishFeederViews(fishFeeder);
     } catch (error) {
@@ -330,34 +378,32 @@ async function loadFishFeederWorkbook() {
   return fishFeederWorkbookPromise;
 }
 
-function refreshPM250Views(pm250) {
+function renderProductsSection() {
+  renderAggregatedStatusSummary(products, "productsStatusSummary", "Products");
+  renderExpandableList(products.filter(p => p.year === 2025), "products2025ExpandableList", null, "products2025StatusSummary");
+  renderExpandableList(products.filter(p => p.year === 2026), "products2026ExpandableList", null, "products2026StatusSummary");
+}
+
+function refreshProductViews(product) {
   renderValidationPortfolioKpis();
-  renderExpandableList(products, "productsExpandableList", null, "productsStatusSummary");
+  renderProductsSection();
   renderPortfolioCharts();
-  if ($("productsView")?.classList.contains("active")) renderProductsPage();
-  if (selectedProduct === pm250 && $("productView")?.classList.contains("active")) {
-    renderProductValidationData(pm250);
+  if ($("productsView")?.classList.contains("active")) renderProductsPage(currentProductsPageYear);
+  if (selectedProduct === product && $("productView")?.classList.contains("active")) {
+    renderProductValidationData(product);
   }
+}
+
+function refreshPM250Views(pm250) {
+  refreshProductViews(pm250);
 }
 
 function refreshNurseryFeederViews(nurseryFeeder) {
-  renderValidationPortfolioKpis();
-  renderExpandableList(products, "productsExpandableList", null, "productsStatusSummary");
-  renderPortfolioCharts();
-  if ($("productsView")?.classList.contains("active")) renderProductsPage();
-  if (selectedProduct === nurseryFeeder && $("productView")?.classList.contains("active")) {
-    renderProductValidationData(nurseryFeeder);
-  }
+  refreshProductViews(nurseryFeeder);
 }
 
 function refreshFishFeederViews(fishFeeder) {
-  renderValidationPortfolioKpis();
-  renderExpandableList(products, "productsExpandableList", null, "productsStatusSummary");
-  renderPortfolioCharts();
-  if ($("productsView")?.classList.contains("active")) renderProductsPage();
-  if (selectedProduct === fishFeeder && $("productView")?.classList.contains("active")) {
-    renderProductValidationData(fishFeeder);
-  }
+  refreshProductViews(fishFeeder);
 }
 
 function metrics(item) {
@@ -382,9 +428,11 @@ function overall() {
 }
 function renderOverview() {
   renderValidationPortfolioKpis();
-  renderExpandableList(products, "productsExpandableList", null, "productsStatusSummary");
+  renderProductsSection();
   [
     "productsSectionToggle",
+    "products2025AreaToggle",
+    "products2026AreaToggle",
     "safetyRequirementsSectionToggle",
     "collaborationSectionToggle",
     "sourcingAreaToggle",
@@ -406,12 +454,12 @@ function renderOverview() {
     ...areaData.nit,
     ...areaData.thirdParty
   ], "collaborationStatusSummary", "Collaboration");
-  renderExpandableList(areaData.sourcing, "sourcingExpandableList", null, "sourcingStatusSummary");
-  renderExpandableList(areaData.quality, "qualityExpandableList", null, "qualityStatusSummary");
-  renderExpandableList(areaData.fieldIssues, "fieldIssuesExpandableList", null, "fieldIssuesStatusSummary");
-  renderExpandableList(areaData.rnd, "rndExpandableList", null, "rndStatusSummary");
-  renderExpandableList(areaData.nit, "nitExpandableList", null, "nitStatusSummary");
-  renderExpandableList(areaData.thirdParty, "thirdPartyExpandableList", null, "thirdPartyStatusSummary");
+  renderAreaYearAccordions("sourcing", "Sourcing", "sourcingExpandableList", "sourcingStatusSummary");
+  renderAreaYearAccordions("quality", "Quality", "qualityExpandableList", "qualityStatusSummary");
+  renderAreaYearAccordions("fieldIssues", "Field Issues", "fieldIssuesExpandableList", "fieldIssuesStatusSummary");
+  renderAreaYearAccordions("rnd", "R&D", "rndExpandableList", "rndStatusSummary");
+  renderAreaYearAccordions("nit", "NIT", "nitExpandableList", "nitStatusSummary");
+  renderAreaYearAccordions("thirdParty", "3rd Party", "thirdPartyExpandableList", "thirdPartyStatusSummary");
   renderFactoryHandoverPortfolioTable();
   renderPortfolioCharts();
   // Auto-load ALL Excel projects from projectsConfig so PE chart renders on the overview page.
@@ -473,17 +521,22 @@ function bindSectionAccordion(toggleId) {
   };
 }
 
-function renderProductsPage() {
-  $("productsPageCount").textContent = `${products.length} products`;
+let currentProductsPageYear = null;
+
+function renderProductsPage(year = null) {
+  currentProductsPageYear = year;
+  const filteredProducts = year ? products.filter(p => p.year === year) : products;
+  if ($("productsPageTitle")) $("productsPageTitle").textContent = year ? `${year} Products` : "Products";
+  $("productsPageCount").textContent = `${filteredProducts.length} product${filteredProducts.length === 1 ? "" : "s"}`;
   const tableBody = $("productsPageTable");
-  tableBody.innerHTML = products.map((x, index) => {
+  tableBody.innerHTML = filteredProducts.map((x, index) => {
     const m = metrics(x);
     return `<tr class="product-table-row" data-product="${x.id}"><td><button class="product-link" type="button">${x.name}</button></td><td>${m.tests}</td><td>${m.executed}</td><td>${m.pass}</td><td>${m.fail}</td><td>${m.pending}</td><td><div class="progress-track"><div class="progress-fill" style="width:${m.progress}%;background:${progressColor(m.progress)}"></div></div><span class="progress-text">${m.progress}%</span></td><td>${badge(x.status)}</td><td><button type="button" class="download-btn" data-download-index="${index}" aria-label="Download ${escapeHtml(x.name)} report">${downloadIconMarkup()}<span>Download</span></button></td></tr>`;
   }).join("");
   tableBody.querySelectorAll(".download-btn").forEach(button => {
     button.addEventListener("click", event => {
       event.stopPropagation();
-      downloadValidationItem("Products", products[Number(button.dataset.downloadIndex)]);
+      downloadValidationItem("Products", filteredProducts[Number(button.dataset.downloadIndex)]);
     });
   });
   tableBody.querySelectorAll(".product-table-row").forEach(row => {
@@ -492,7 +545,7 @@ function renderProductsPage() {
 }
 
 function downloadIconMarkup() {
-  return `<svg class="download-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`;
+  return `<img class="download-btn-icon" src="assets/Pdflogo.png" alt="">`;
 }
 
 function downloadValidationItem(areaLabel, item) {
@@ -556,7 +609,46 @@ function downloadValidationItem(areaLabel, item) {
   URL.revokeObjectURL(url);
 }
 
-function renderExpandableList(items, containerId, countId, summaryId = null) {
+function renderAreaYearAccordions(areaKey, areaTitle, containerId, summaryId) {
+  const items = areaData[areaKey] || [];
+  renderAggregatedStatusSummary(items, summaryId, areaTitle);
+  const container = $(containerId);
+  if (!container) return;
+
+  const years = [...new Set(items.map(item => item.year).filter(Boolean))].sort((a, b) => a - b);
+  container.innerHTML = `<div class="validation-group-inner"><div class="validation-child-sections">${years.map(year => {
+    const toggleId = `${areaKey}${year}YearToggle`;
+    const yearSummaryId = `${areaKey}${year}StatusSummary`;
+    const yearListId = `${areaKey}${year}ExpandableList`;
+    const yearContentId = `${areaKey}${year}YearContent`;
+    return `<div class="area-section portfolio-summary-section">
+      <div class="panel portfolio-summary-card">
+        <div class="area-title">
+          <button type="button" class="section-accordion-toggle" id="${toggleId}"
+            data-accordion-scope="validation-area-years-${areaKey}" aria-expanded="false" aria-controls="${yearContentId}">
+            <span class="section-accordion-chevron" aria-hidden="true">›</span>
+            <span class="section-accordion-copy">
+              <h3>${year} ${escapeHtml(areaTitle)}</h3>
+              <p>${year} ${escapeHtml(areaTitle)} validation activities.</p>
+            </span>
+          </button>
+          <div id="${yearSummaryId}" class="portfolio-status-summary"></div>
+        </div>
+        <div class="section-accordion-content" id="${yearContentId}">
+          <div class="section-accordion-inner validation-child-table"><div id="${yearListId}"></div></div>
+        </div>
+      </div>
+    </div>`;
+  }).join("")}</div></div>`;
+
+  years.forEach(year => {
+    const yearItems = items.filter(item => item.year === year);
+    bindSectionAccordion(`${areaKey}${year}YearToggle`);
+    renderExpandableList(yearItems, `${areaKey}${year}ExpandableList`, null, `${areaKey}${year}StatusSummary`, { areaKey, areaTitle });
+  });
+}
+
+function renderExpandableList(items, containerId, countId, summaryId = null, areaContext = null) {
   const { total, open, inProgress, parked, complete, rejects } = getValidationStatusCounts(items);
 
   if (countId && $(countId)) {
@@ -575,16 +667,16 @@ function renderExpandableList(items, containerId, countId, summaryId = null) {
   if (!listEl) return;
   
   const getBadgeClass = (s) => {
-    s = s.toLowerCase();
-    if (s.includes("progress") || s.includes("validation")) return "in-validation";
-    if (s.includes("park")) return "parked";
+    s = String(s ?? "").toLowerCase();
     if (s.includes("complete") || s.includes("pass")) return "completed";
+    if (s.includes("park")) return "parked";
     if (s.includes("reject") || s.includes("fail")) return "rejected";
+    if (s.includes("progress") || s.includes("validation")) return "in-validation";
     return "open";
   };
 
   if (summaryId) {
-    const isProductsList = containerId === "productsExpandableList";
+    const isProductsList = ["productsExpandableList", "products2025ExpandableList", "products2026ExpandableList"].includes(containerId);
     const portfolioAreas = {
       sourcingExpandableList: "Sourcing",
       fieldIssuesExpandableList: "Field Issues",
@@ -593,7 +685,8 @@ function renderExpandableList(items, containerId, countId, summaryId = null) {
       thirdPartyExpandableList: "3rd Party",
       nitExpandableList: "NIT"
     };
-    const itemArea = portfolioAreas[containerId];
+    const itemArea = areaContext?.areaTitle || portfolioAreas[containerId];
+    const sourceAreaItems = areaContext?.areaKey ? (areaData[areaContext.areaKey] || []) : null;
     const isCompactAreaList = !isProductsList && Boolean(itemArea);
     const hasDownloadColumn = isProductsList || isCompactAreaList;
     const tableClasses = [
@@ -614,8 +707,9 @@ function renderExpandableList(items, containerId, countId, summaryId = null) {
       <tbody>
         ${items.map((x, index) => {
       const m = metrics(x);
+      const areaIndex = sourceAreaItems ? sourceAreaItems.indexOf(x) : index;
       const itemName = isProductsList || itemArea
-        ? `<button class="product-link" type="button" data-item-index="${index}"${isProductsList ? ` data-product="${x.id}"` : ""}>${x.name}</button>`
+        ? `<button class="product-link" type="button" data-item-index="${areaIndex}"${isProductsList ? ` data-product="${x.id}"` : ""}>${x.name}</button>`
         : x.name;
       return `<tr>
           <td class="portfolio-item-name">${itemName}</td>
@@ -899,7 +993,8 @@ function renderPEPortfolioTable() {
 let selectedProduct = null, selectedDetailArea = "Products", categoryChart;
 function showProduct(id, returnToPortfolio = false) {
   const p = products.find(x => x.id === id); if (!p) return;
-  showDetail(p, "Products", p.name, returnToPortfolio);
+  const areaLabel = p.year ? `${p.year} Products` : "Products";
+  showDetail(p, areaLabel, p.name, returnToPortfolio);
 }
 function showAreaItem(area, index, returnToPortfolio = false) {
   const map = { "Sourcing": "sourcing", "Field Issues": "fieldIssues", "Quality": "quality", "R&D": "rnd", "3rd Party": "thirdParty", "NIT": "nit" };
@@ -910,7 +1005,7 @@ function showDetail(item, area, name, returnToPortfolio = false) {
   selectedProduct = item;
   selectedDetailArea = area || "Products";
   showView("product");
-  const viewMap = { "Products": "products", "Sourcing": "sourcing", "Field Issues": "fieldIssues", "Quality": "quality", "R&D": "rnd", "3rd Party": "thirdParty", "NIT": "nit" };
+  const viewMap = { "Products": "products2026", "2025 Products": "products2025", "2026 Products": "products2026", "Sourcing": "sourcing", "Field Issues": "fieldIssues", "Quality": "quality", "R&D": "rnd", "3rd Party": "thirdParty", "NIT": "nit" };
   $("backToParent").textContent = returnToPortfolio ? "← Back to Validation Portfolio" : `← Back to ${area}`;
   $("backToParent").onclick = () => {
     if (returnToPortfolio) {
@@ -931,7 +1026,7 @@ function showDetail(item, area, name, returnToPortfolio = false) {
 
 function renderProductValidationData(item) {
   const m = metrics(item);
-  const isAreaDetail = selectedDetailArea !== "Products";
+  const isAreaDetail = selectedDetailArea !== "Products" && !selectedDetailArea.endsWith(" Products");
   const kpisEl = $("productKpis");
   const objectivePanel = $("objectivePanel");
   const testCasesPanel = $("testCasesPanel");
@@ -1046,10 +1141,11 @@ function renderPendingReasonsModule(cases) {
     const reason = String(fields.pendingReason || "").trim();
     if (!reason) return;
     reasonCasesTotal++;
-    const entry = reasonGroups.get(reason) || { count: 0, categories: new Set() };
+    const key = reason.toLowerCase();
+    const entry = reasonGroups.get(key) || { label: reason, count: 0, categories: new Set() };
     entry.count++;
     if (fields.category) entry.categories.add(fields.category);
-    reasonGroups.set(reason, entry);
+    reasonGroups.set(key, entry);
   });
 
   if (reasonCasesTotal === 0) {
@@ -1059,20 +1155,22 @@ function renderPendingReasonsModule(cases) {
   }
 
   countEl.textContent = `${reasonCasesTotal} pending reason${reasonCasesTotal === 1 ? "" : "s"}`;
-  summaryEl.innerHTML = [...reasonGroups.entries()].map(([reason, entry]) => {
-    const share = pct(entry.count, reasonCasesTotal);
-    const categoriesLabel = [...entry.categories].join(", ");
-    return `<div class="failure-category-item pending-reason-item">
-      <div class="failure-category-heading">
-        <span class="failure-category-name">${escapeHtml(reason)}</span>
-        <span class="pending-reason-count">${entry.count} case${entry.count === 1 ? "" : "s"}</span>
-      </div>
-      <div class="pending-bar" role="progressbar" aria-label="${escapeHtml(reason)} share" aria-valuenow="${share}" aria-valuemin="0" aria-valuemax="100">
-        <span style="width:${share}%"></span>
-      </div>
-      <span class="failure-category-rate">${categoriesLabel ? `${escapeHtml(categoriesLabel)} · ` : ""}${share}% of pending reasons</span>
-    </div>`;
-  }).join("");
+  summaryEl.innerHTML = [...reasonGroups.values()]
+    .sort((a, b) => b.count - a.count)
+    .map(entry => {
+      const share = pct(entry.count, reasonCasesTotal);
+      const categoriesLabel = [...entry.categories].join(", ");
+      return `<div class="failure-category-item pending-reason-item">
+        <div class="failure-category-heading">
+          <span class="failure-category-name">${escapeHtml(entry.label)}</span>
+          <span class="pending-reason-count">${entry.count} case${entry.count === 1 ? "" : "s"}</span>
+        </div>
+        <div class="pending-bar" role="progressbar" aria-label="${escapeHtml(entry.label)} share" aria-valuenow="${share}" aria-valuemin="0" aria-valuemax="100">
+          <span style="width:${share}%"></span>
+        </div>
+        <span class="failure-category-rate">${categoriesLabel ? `${escapeHtml(categoriesLabel)} · ` : ""}${share}% of pending reasons</span>
+      </div>`;
+    }).join("");
   return reasonCasesTotal;
 }
 function setupFiltersForItem(item) {
@@ -1161,34 +1259,41 @@ function renderProductCategoryChart(cases) {
   const summaries = new Map();
   cases.forEach(testCase => {
     const fields = testCaseFields(testCase);
-    if (!summaries.has(fields.category)) summaries.set(fields.category, { total: 0, executed: 0, pass: 0, fail: 0 });
+    if (!summaries.has(fields.category)) summaries.set(fields.category, { total: 0, executed: 0, pass: 0, fail: 0, blocked: 0 });
     const summary = summaries.get(fields.category);
+    const status = fields.status.trim().toUpperCase();
     summary.total++;
-    if (isCountedAsExecuted(fields.status)) summary.executed++;
-    if (["PASS", "PASSED"].includes(fields.status.toUpperCase())) summary.pass++;
-    else if (["FAIL", "FAILED"].includes(fields.status.toUpperCase())) summary.fail++;
+    if (isCountedAsExecuted(status)) summary.executed++;
+    if (["PASS", "PASSED"].includes(status)) summary.pass++;
+    else if (["FAIL", "FAILED"].includes(status)) summary.fail++;
+    else if (status === "BLOCKED") summary.blocked++;
   });
 
   const categories = [...summaries.entries()];
   if ($("categoryTotalCount")) $("categoryTotalCount").textContent = `${cases.length} test cases`;
   $("pm250CategoryLegend").innerHTML = `
     <div class="pm250-category-legend-header" aria-hidden="true">
-      <span></span><span>CATEGORY</span><span>TOTAL</span><span>PASS</span><span>FAIL</span><span>PROGRESS</span>
+      <span></span><span>CATEGORY</span><span>TOTAL</span><span>PASS</span><span>FAIL</span><span>PENDING</span><span>PROGRESS</span>
     </div>
-    ${categories.map(([category, summary], index) => `
+    ${categories.map(([category, summary], index) => {
+    const pending = Math.max(summary.total - summary.executed - summary.blocked, 0);
+    const progress = pct(summary.executed, summary.total);
+    return `
     <div class="pm250-category-legend-item">
       <span class="pm250-category-swatch" style="--category-color:${categoryColor(index)}"></span>
       <span class="pm250-category-name">${escapeHtml(category)}</span>
       <span class="pm250-category-count" aria-label="${summary.total} total test cases">${summary.total}</span>
-      <span class="pm250-category-status pass">${summary.pass} PASS</span>
-      <span class="pm250-category-status fail">${summary.fail} FAIL</span>
-      <span class="pm250-category-progress" aria-label="${pct(summary.executed, summary.total)}% executed">
-        <span class="pm250-category-progress-track" role="progressbar" aria-valuenow="${pct(summary.executed, summary.total)}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(category)} progress">
-          <span class="pm250-category-progress-fill" style="width:${pct(summary.executed, summary.total)}%;background:${progressColor(pct(summary.executed, summary.total))}"></span>
+      <span class="pm250-category-status pass" aria-label="${summary.pass} passed">${summary.pass}</span>
+      <span class="pm250-category-status fail" aria-label="${summary.fail} failed">${summary.fail}</span>
+      <span class="pm250-category-status pending" aria-label="${pending} pending">${pending}</span>
+      <span class="pm250-category-progress" aria-label="${progress}% executed">
+        <span class="pm250-category-progress-track" role="progressbar" aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(category)} progress">
+          <span class="pm250-category-progress-fill" style="width:${progress}%;background:${progressColor(progress)}"></span>
         </span>
-        <span class="pm250-category-progress-label">${pct(summary.executed, summary.total)}%</span>
+        <span class="pm250-category-progress-label">${progress}%</span>
       </span>
-    </div>`).join("")}`;
+    </div>`;
+  }).join("")}`;
 
   if (categoryChart) categoryChart.destroy();
   const canvas = $("pm250CategoryChart");
@@ -1220,7 +1325,8 @@ function renderProductCategoryChart(cases) {
             label: context => ` ${context.label}: ${context.raw} test case${context.raw === 1 ? "" : "s"}`,
             afterLabel: context => {
               const summary = categories[context.dataIndex][1];
-              return [`PASS: ${summary.pass}`, `FAIL: ${summary.fail}`];
+              const pending = Math.max(summary.total - summary.executed - summary.blocked, 0);
+              return [`PASS: ${summary.pass}`, `FAIL: ${summary.fail}`, `PENDING: ${pending}`];
             }
           }
         }
@@ -1233,10 +1339,7 @@ function resetValidationPortfolioAccordions() {
   const validationPortfolio = $("validationPortfolioView");
   if (!validationPortfolio) return;
 
-  validationPortfolio.querySelectorAll(
-    '.section-accordion-toggle[data-accordion-scope="validation-groups"], ' +
-    '.section-accordion-toggle[data-accordion-scope="validation-areas"]'
-  ).forEach(toggle => {
+  validationPortfolio.querySelectorAll(".section-accordion-toggle[data-accordion-scope]").forEach(toggle => {
     toggle.setAttribute("aria-expanded", "false");
     toggle.closest(".panel")?.classList.remove("is-expanded");
   });
@@ -1245,7 +1348,8 @@ function resetValidationPortfolioAccordions() {
 function showView(v) {
   resetValidationPortfolioAccordions();
   document.querySelectorAll(".view").forEach(x => x.classList.remove("active"));
-  const el = $(v + "View");
+  const targetView = (v === "products2025" || v === "products2026") ? "products" : v;
+  const el = $(targetView + "View");
   if (el) el.classList.add("active");
   const activeNavView = ["validationPortfolio", "productPortfolio"].includes(v) ? "overview" : v;
   document.querySelectorAll(".nav-item").forEach(x => x.classList.toggle("active", x.dataset.view === activeNavView));
@@ -1253,7 +1357,30 @@ function showView(v) {
 function renderModuleLanding(areaKey, title) {
   const items = areaData[areaKey], viewId = areaKey === "fieldIssues" ? "fieldIssues" : areaKey;
   const v = $(viewId + "View");
-  v.innerHTML = `<div class="page-intro"><div><h2>${title}</h2><p>Validation items and test-case status.</p></div><button type="button" class="back-link btn-back-overview">Back to Overview →</button></div><div class="panel"><div class="table-scroll"><table class="compact-area-module-table"><thead><tr><th>Item</th><th>Progress</th><th>Status</th><th>Download</th></tr></thead><tbody>${items.map((x, i) => { const m = metrics(x); return `<tr><td><button class="product-link" data-index="${i}">${x.name}</button></td><td><div class="progress-track"><div class="progress-fill" style="width:${m.progress}%;background:${progressColor(m.progress)}"></div></div><span class="progress-text">${m.progress}%</span></td><td>${badge(x.status)}</td><td><button type="button" class="download-btn" data-download-index="${i}" aria-label="Download ${escapeHtml(x.name)} report">${downloadIconMarkup()}<span>Download</span></button></td></tr>` }).join("")}</tbody></table></div></div>`;
+  const years = [...new Set(items.map(item => item.year).filter(Boolean))].sort((a, b) => a - b);
+  const yearPanels = years.map(year => {
+    const yearItems = items.filter(item => item.year === year);
+    return `<div class="panel">
+      <div class="panel-header">
+        <div>
+          <h3>${year} ${escapeHtml(title)}</h3>
+          <p>${year} validation items and status.</p>
+        </div>
+        <span class="result-count">${yearItems.length} item${yearItems.length === 1 ? "" : "s"}</span>
+      </div>
+      <div class="table-scroll">
+        <table class="compact-area-module-table">
+          <thead><tr><th>Item</th><th>Progress</th><th>Status</th><th>Download</th></tr></thead>
+          <tbody>${yearItems.map(x => {
+            const m = metrics(x);
+            const areaIndex = items.indexOf(x);
+            return `<tr><td><button class="product-link" data-index="${areaIndex}">${x.name}</button></td><td><div class="progress-track"><div class="progress-fill" style="width:${m.progress}%;background:${progressColor(m.progress)}"></div></div><span class="progress-text">${m.progress}%</span></td><td>${badge(x.status)}</td><td><button type="button" class="download-btn" data-download-index="${areaIndex}" aria-label="Download ${escapeHtml(x.name)} report">${downloadIconMarkup()}<span>Download</span></button></td></tr>`;
+          }).join("")}</tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join("");
+  v.innerHTML = `<div class="page-intro"><div><h2>${title}</h2><p>Validation items and status grouped by year.</p></div><button type="button" class="back-link btn-back-overview">Back to Overview →</button></div>${yearPanels}`;
   v.querySelectorAll(".product-link").forEach(b => b.onclick = () => showAreaItem(title, +b.dataset.index));
   v.querySelectorAll(".download-btn").forEach(b => b.onclick = () => downloadValidationItem(title, items[+b.dataset.downloadIndex]));
   const backBtn = v.querySelector(".btn-back-overview");
@@ -1371,9 +1498,11 @@ document.querySelectorAll(".nav-section-toggle").forEach(toggle => {
 
 document.querySelectorAll(".nav-item").forEach(btn => btn.onclick = () => {
   const v = btn.dataset.view; showView(v);
-  const title = v === "overview" ? "V&V Overview" : v === "products" ? "Products" : v === "fieldIssues" ? "Field Issues" : v === "rnd" ? "R&D" : v === "thirdParty" ? "3rd Party" : v === "nit" ? "NIT" : v === "partQualification" ? "Part Qualification" : v.charAt(0).toUpperCase() + v.slice(1);
+  const title = v === "overview" ? "V&V Overview" : v === "products" ? "Products" : v === "products2025" ? "2025 Products" : v === "products2026" ? "2026 Products" : v === "fieldIssues" ? "Field Issues" : v === "rnd" ? "R&D" : v === "thirdParty" ? "3rd Party" : v === "nit" ? "NIT" : v === "partQualification" ? "Part Qualification" : v.charAt(0).toUpperCase() + v.slice(1);
   $("breadcrumb").textContent = `Dashboard / ${title}`; $("pageTitle").textContent = title;
-  if (v === "products") renderProductsPage();
+  if (v === "products") renderProductsPage(null);
+  if (v === "products2025") renderProductsPage(2025);
+  if (v === "products2026") renderProductsPage(2026);
   if (v === "sourcing") renderModuleLanding("sourcing", "Sourcing");
   if (v === "fieldIssues") renderModuleLanding("fieldIssues", "Field Issues");
   if (v === "quality") renderModuleLanding("quality", "Quality");
