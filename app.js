@@ -77,10 +77,10 @@ const areaData = {
 
 const products = [
   {
-    id: "china-air-blown-feeder", year: 2025, name: "China Air Blown Feeder", status: "Validation Complete", description: "Validation program for China Air Blown Feeder.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+    id: "china-air-blown-feeder", year: 2025, name: "China Air Blown Feeder", status: "Validation Complete", description: "Validation program for China Air Blown Feeder.", tests: 280, executed: 280, pass: 280, fail: 0, pending: 0, blocked: 0, progress: 100, cases: []
   },
   {
-    id: "integrated-st", year: 2025, name: "Integrated ST", status: "Validation Complete", description: "Validation program for Integrated ST.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, progress: 100, cases: []
+    id: "integrated-st", year: 2025, name: "Integrated ST", status: "Validation Complete", description: "Validation program for Integrated ST.", tests: 320, executed: 320, pass: 320, fail: 0, pending: 0, blocked: 0, progress: 100, cases: []
   },
   {
     id: "pm250-max", year: 2026, name: "PM 250 Max", status: "Parked", description: "Validation program for PM 250 Max feeding platform and associated controls.", tests: 0, executed: 0, pass: 0, fail: 0, blocked: 0, cases: []
@@ -1091,7 +1091,7 @@ function renderProductValidationData(item) {
       : "";
   }
 
-  const executionBarColor = m.progress <= 20 ? "var(--danger)" : m.progress <= 80 ? "#39ff14" : "var(--success)";
+  const executionBarColor = m.progress > 0 ? "#39ff14" : "var(--danger)";
   $("executionPercent").textContent = m.progress + "%"; $("executionBar").style.width = m.progress + "%";
   $("executionBar").style.background = executionBarColor;
 
