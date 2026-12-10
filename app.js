@@ -45,7 +45,7 @@ const areaData = {
   ],
   thirdParty: [
     {
-      year: 2026, name: "EVT IP rating", status: "Validation Complete", description: "Third-party validation of EVT IP rating compliance.", tests: 140, executed: 140, pass: 135, fail: 5, blocked: 0, progress: 100, cases: [
+      year: 2026, name: "EVT devices IP Rating", status: "Validation Complete", description: "Third-party validation of EVT devices IP Rating compliance.", tests: 140, executed: 140, pass: 135, fail: 5, blocked: 0, progress: 100, cases: [
         ["IP-001", "Environmental", "Water ingress test", "PASS", "High"], ["IP-002", "Environmental", "Dust ingress test", "FAIL", "High"], ["IP-003", "Mechanical", "Seal integrity", "NOT EXECUTED", "Medium"]]
     }
   ],
@@ -1081,8 +1081,7 @@ function renderProductValidationData(item) {
     kpi("Executed", m.executed, `${m.progress}% execution`),
     kpi("Passed", m.pass, "Executed"),
     kpi("Failed", m.fail, "Attention"),
-    kpi("Pending", m.pending, "Remaining"),
-    kpi("Blocked", m.blocked, "Blocked")
+    kpi("Pending", m.pending, "Remaining")
   ].join("");
 
   if (objectivePanel) {

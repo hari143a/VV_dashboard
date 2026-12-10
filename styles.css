@@ -2675,7 +2675,8 @@ body {
   margin-top: 2px;
 }
 
-.validation-status-kpis {
+.validation-status-kpis,
+#productKpis {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
@@ -2953,7 +2954,8 @@ body {
     grid-template-columns: repeat(3, 1fr)
   }
 
-  .validation-status-kpis {
+  .validation-status-kpis,
+  #productKpis {
     grid-template-columns: repeat(3, minmax(0, 1fr))
   }
 }
@@ -2976,7 +2978,8 @@ body {
     align-items: flex-start;
   }
 
-  .validation-status-kpis {
+  .validation-status-kpis,
+  #productKpis {
     grid-template-columns: repeat(2, minmax(0, 1fr))
   }
 
